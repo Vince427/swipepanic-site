@@ -2254,14 +2254,42 @@
 
   async function submitDilemmaVote(cardId, choice, lang) {
     const config = await loadVoteConfig();
-    if (!config || !config.formId || !config.entries) return;
+    if (!config) return;
+    const flag = getPlayerCountryFlag(lang);
+
+    if (config.apiEndpoint && !String(config.apiEndpoint).includes('REPLACE')) {
+      try {
+        const payload = {
+          card_id: cardId,
+          choice,
+          lang,
+          ...(flag ? { country: flag } : {}),
+        };
+        const json = JSON.stringify(payload);
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon(
+            config.apiEndpoint,
+            new Blob([json], { type: 'application/json' }),
+          );
+        } else {
+          fetch(config.apiEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: json,
+            keepalive: true,
+          }).catch(() => {});
+        }
+      } catch (_) {}
+      return;
+    }
+
+    if (!config.formId || !config.entries) return;
     try {
       const url = `https://docs.google.com/forms/d/e/${config.formId}/formResponse`;
       const body = new URLSearchParams();
       if (config.entries.card_id) body.append(config.entries.card_id, cardId);
       if (config.entries.choice) body.append(config.entries.choice, choice);
       if (config.entries.lang) body.append(config.entries.lang, lang);
-      const flag = getPlayerCountryFlag(lang);
       if (config.entries.country && flag) body.append(config.entries.country, flag);
       if (navigator.sendBeacon) {
         navigator.sendBeacon(url, new Blob([body.toString()], { type: 'application/x-www-form-urlencoded' }));

@@ -1,0 +1,5 @@
+{
+  "_comment": "Copy over vote_config.json after attaching the VOTES_DB Cloudflare D1 database to swipepanic-site.",
+  "apiEndpoint": "/api/votes",
+  "consensusApiUrl": "https://swipepanic.app/api/consensus"
+}

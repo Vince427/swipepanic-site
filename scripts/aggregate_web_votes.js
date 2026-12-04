@@ -311,8 +311,15 @@ if (require.main === module) {
   }
 
   const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
-  if (!config.responsesCsvUrl || config.responsesCsvUrl.includes('REPLACE')) {
-    console.log('[web-votes] responsesCsvUrl not configured - nothing to aggregate.');
+  const hasConsensusApi = Boolean(
+    config.consensusApiUrl && !String(config.consensusApiUrl).includes('REPLACE'),
+  );
+  const hasCsv = Boolean(
+    config.responsesCsvUrl && !String(config.responsesCsvUrl).includes('REPLACE'),
+  );
+
+  if (!hasConsensusApi && !hasCsv) {
+    console.log('[web-votes] neither consensusApiUrl nor responsesCsvUrl is configured - nothing to aggregate.');
     process.exit(0);
   }
 
@@ -326,7 +333,30 @@ if (require.main === module) {
     ? JSON.parse(fs.readFileSync(consensusPath, 'utf8'))
     : {};
 
-  fetch(config.responsesCsvUrl)
+  if (hasConsensusApi && config.consensusApiUrl.startsWith('http')) {
+    fetch(config.consensusApiUrl)
+      .then((response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+      })
+      .then((remoteConsensus) => {
+        const filtered = {};
+        for (const [cardId, entry] of Object.entries(remoteConsensus || {})) {
+          if (!knownCardIds.has(cardId)) continue;
+          if (!entry || !PUBLISHABLE_SOURCES.includes(entry.source)) continue;
+          if (!Number.isInteger(entry.sample_size) || entry.sample_size < MIN_SAMPLE_GLOBAL) continue;
+          filtered[cardId] = entry;
+        }
+        const merged = mergeConsensus(existing, filtered);
+        fs.writeFileSync(consensusPath, `${JSON.stringify(merged, null, 2)}\n`, 'utf8');
+        console.log(`[web-votes] synced ${Object.keys(filtered).length} cards from consensusApiUrl (${Object.keys(merged).length} total).`);
+      })
+      .catch((error) => {
+        console.error(`[web-votes] consensusApiUrl sync skipped: ${error.message}`);
+        process.exit(0);
+      });
+  } else {
+    fetch(config.responsesCsvUrl)
     .then((response) => {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return response.text();
@@ -388,4 +418,5 @@ if (require.main === module) {
       console.error(`[web-votes] aggregation skipped: ${error.message}`);
       process.exit(0);
     });
+  }
 }

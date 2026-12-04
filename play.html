@@ -1223,7 +1223,9 @@
         const res = await fetch('./vote_config.json', { cache: 'no-store' });
         if (!res.ok) return;
         const config = await res.json();
-        if (!config.formId || String(config.formId).includes('REPLACE')) return;
+        const hasApi = Boolean(config.apiEndpoint && !String(config.apiEndpoint).includes('REPLACE'));
+        const hasForm = Boolean(config.formId && !String(config.formId).includes('REPLACE'));
+        if (!hasApi && !hasForm) return;
         voteConfig = config;
       } catch (err) {}
     }
@@ -1243,10 +1245,32 @@
     function flushVotes() {
       if (!voteConfig || voteBuffer.length === 0) return;
 
-      const url = `https://docs.google.com/forms/d/e/${voteConfig.formId}/formResponse`;
-      const fields = voteConfig.entries || {};
       const pending = voteBuffer;
       voteBuffer = [];
+
+      if (voteConfig.apiEndpoint && !String(voteConfig.apiEndpoint).includes('REPLACE')) {
+        try {
+          const payload = JSON.stringify({ votes: pending });
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon(
+              voteConfig.apiEndpoint,
+              new Blob([payload], { type: 'application/json' }),
+            );
+          } else {
+            fetch(voteConfig.apiEndpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: payload,
+              keepalive: true,
+            }).catch(() => {});
+          }
+        } catch (err) {}
+        return;
+      }
+
+      if (!voteConfig.formId) return;
+      const url = `https://docs.google.com/forms/d/e/${voteConfig.formId}/formResponse`;
+      const fields = voteConfig.entries || {};
 
       for (const vote of pending) {
         const body = new URLSearchParams();

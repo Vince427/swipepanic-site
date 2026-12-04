@@ -1,0 +1,12 @@
+name = "swipepanic-site"
+compatibility_date = "2026-08-01"
+pages_build_output_dir = "."
+
+[vars]
+RATE_LIMIT_SALT = "swipepanic_v2_public_salt"
+
+[[d1_databases]]
+binding = "VOTES_DB"
+database_name = "swipepanic-votes"
+database_id = "e9e89a91-8151-4a32-96d7-03e383f9ee88"
+migrations_dir = "migrations"
