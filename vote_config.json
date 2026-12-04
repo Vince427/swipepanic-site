@@ -1,7 +1,7 @@
 {
-  "apiEndpoint": "https://swipepanic-api.swipepanic.workers.dev/api/votes",
-  "consensusApiUrl": "https://swipepanic-api.swipepanic.workers.dev/api/consensus",
-  "socialApiUrl": "https://swipepanic-api.swipepanic.workers.dev",
+  "apiEndpoint": "/api/votes",
+  "consensusApiUrl": "https://swipepanic.app/api/consensus",
+  "socialApiUrl": "https://swipepanic.app",
   "formId": "1FAIpQLSeibT1sod3D2dQIJoJQ7GYhcqrIm9gPSFqQtmVV0oIAJDgepw",
   "entries": {
     "card_id": "entry.21035330",
