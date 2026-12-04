@@ -271,6 +271,124 @@ function mergeConsensus(existing, incoming) {
   return merged;
 }
 
+/**
+ * Combines consensus maps from multiple active collectors (e.g. Cloudflare D1
+ * API + legacy Google Sheet CSV) during a transition window without inflating
+ * or dropping either source's sample counts or country tallies.
+ */
+function combineConsensusSources(consensusMaps) {
+  const byCard = new Map();
+
+  for (const map of consensusMaps || []) {
+    if (!map || typeof map !== 'object') continue;
+    for (const [cardId, entry] of Object.entries(map)) {
+      if (!entry || !Number.isInteger(entry.sample_size) || entry.sample_size <= 0) {
+        continue;
+      }
+      if (!byCard.has(cardId)) byCard.set(cardId, []);
+      byCard.get(cardId).push(entry);
+    }
+  }
+
+  const combined = {};
+
+  for (const [cardId, entries] of byCard.entries()) {
+    if (entries.length === 1) {
+      const single = entries[0];
+      combined[cardId] = {
+        ...single,
+        ...(single.sources ? { sources: { ...single.sources } } : {}),
+        ...(single.countries
+          ? {
+              countries: Object.fromEntries(
+                Object.entries(single.countries).map(([flag, stats]) => [flag, { ...stats }]),
+              ),
+            }
+          : {}),
+      };
+      continue;
+    }
+
+    let totalSample = 0;
+    let totalAccepts = 0;
+    let latestMeasuredAt = '';
+    const sources = {};
+    const countryBuckets = new Map();
+
+    for (const entry of entries) {
+      totalSample += entry.sample_size;
+      totalAccepts += Math.round((entry.accept / 100) * entry.sample_size);
+
+      if (typeof entry.measured_at === 'string' && entry.measured_at > latestMeasuredAt) {
+        latestMeasuredAt = entry.measured_at;
+      }
+
+      const fallbackSource = PUBLISHABLE_SOURCES.includes(entry.source)
+        ? entry.source
+        : 'web_votes';
+      let entrySources = entry.sources;
+      let validBreakdown = false;
+      if (entrySources && typeof entrySources === 'object' && !Array.isArray(entrySources)) {
+        let sum = 0;
+        let allValid = true;
+        for (const [src, cnt] of Object.entries(entrySources)) {
+          if (!PUBLISHABLE_SOURCES.includes(src) || !Number.isInteger(cnt) || cnt <= 0) {
+            allValid = false;
+            break;
+          }
+          sum += cnt;
+        }
+        validBreakdown = allValid && sum === entry.sample_size;
+      }
+
+      const breakdown = validBreakdown ? entrySources : { [fallbackSource]: entry.sample_size };
+      for (const [src, cnt] of Object.entries(breakdown)) {
+        sources[src] = (sources[src] || 0) + cnt;
+      }
+
+      if (entry.countries && typeof entry.countries === 'object') {
+        for (const [flag, stats] of Object.entries(entry.countries)) {
+          if (!stats || !Number.isInteger(stats.sample_size) || stats.sample_size <= 0) continue;
+          if (!countryBuckets.has(flag)) {
+            countryBuckets.set(flag, { sample: 0, accepts: 0 });
+          }
+          const bucket = countryBuckets.get(flag);
+          bucket.sample += stats.sample_size;
+          bucket.accepts += Math.round((stats.accept / 100) * stats.sample_size);
+        }
+      }
+    }
+
+    const accept = Math.max(0, Math.min(100, Math.round((totalAccepts / totalSample) * 100)));
+    const dominant = Object.entries(sources).sort((a, b) => b[1] - a[1])[0][0];
+
+    const countries = {};
+    for (const [flag, bucket] of countryBuckets.entries()) {
+      const cAccept = Math.max(
+        0,
+        Math.min(100, Math.round((bucket.accepts / bucket.sample) * 100)),
+      );
+      countries[flag] = {
+        accept: cAccept,
+        reject: 100 - cAccept,
+        sample_size: bucket.sample,
+      };
+    }
+
+    combined[cardId] = {
+      accept,
+      reject: 100 - accept,
+      sample_size: totalSample,
+      measured_at: latestMeasuredAt || new Date().toISOString(),
+      source: dominant,
+      sources,
+      ...(Object.keys(countries).length > 0 ? { countries } : {}),
+    };
+  }
+
+  return combined;
+}
+
 function formatReport(result) {
   const lines = [
     `[web-votes] measured cards: ${result.measuredCards}`,
@@ -291,12 +409,13 @@ module.exports = {
   toRecords,
   aggregateWebVotes,
   mergeConsensus,
+  combineConsensusSources,
   formatReport,
 };
 
 // ---------------------------------------------------------------------------
 // CLI: node scripts/aggregate_web_votes.js
-// Reads vote_config.json, fetches the published CSV, merges, writes the file.
+// Reads vote_config.json, fetches configured sources (D1 API and/or CSV), merges, writes the file.
 // ---------------------------------------------------------------------------
 if (require.main === module) {
   const fs = require('fs');
@@ -333,90 +452,96 @@ if (require.main === module) {
     ? JSON.parse(fs.readFileSync(consensusPath, 'utf8'))
     : {};
 
-  if (hasConsensusApi && config.consensusApiUrl.startsWith('http')) {
-    fetch(config.consensusApiUrl)
-      .then((response) => {
+  (async () => {
+    const apiFiltered = {};
+    let csvConsensus = {};
+
+    if (hasConsensusApi && String(config.consensusApiUrl).startsWith('http')) {
+      try {
+        const response = await fetch(config.consensusApiUrl);
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        return response.json();
-      })
-      .then((remoteConsensus) => {
-        const filtered = {};
+        const remoteConsensus = await response.json();
         for (const [cardId, entry] of Object.entries(remoteConsensus || {})) {
           if (!knownCardIds.has(cardId)) continue;
           if (!entry || !PUBLISHABLE_SOURCES.includes(entry.source)) continue;
           if (!Number.isInteger(entry.sample_size) || entry.sample_size < MIN_SAMPLE_GLOBAL) continue;
-          filtered[cardId] = entry;
+          apiFiltered[cardId] = entry;
         }
-        const merged = mergeConsensus(existing, filtered);
-        fs.writeFileSync(consensusPath, `${JSON.stringify(merged, null, 2)}\n`, 'utf8');
-        console.log(`[web-votes] synced ${Object.keys(filtered).length} cards from consensusApiUrl (${Object.keys(merged).length} total).`);
-      })
-      .catch((error) => {
+        console.log(`[web-votes] fetched ${Object.keys(apiFiltered).length} cards from consensusApiUrl.`);
+      } catch (error) {
         console.error(`[web-votes] consensusApiUrl sync skipped: ${error.message}`);
-        process.exit(0);
-      });
-  } else {
-    fetch(config.responsesCsvUrl)
-    .then((response) => {
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      return response.text();
-    })
-    .then((csv) => {
-      const allRecords = toRecords(csv);
-      const catalogRecords = allRecords.filter(
-        (r) => !String(r.card_id || '').startsWith('impossible_'),
-      );
-      const impossibleRecords = allRecords.filter((r) =>
-        String(r.card_id || '').startsWith('impossible_'),
-      );
+      }
+    }
 
-      const result = aggregateWebVotes(catalogRecords, knownCardIds);
-      console.log(formatReport(result));
+    if (hasCsv && String(config.responsesCsvUrl).startsWith('http')) {
+      try {
+        const response = await fetch(config.responsesCsvUrl);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const csv = await response.text();
+        const allRecords = toRecords(csv);
+        const catalogRecords = allRecords.filter(
+          (r) => !String(r.card_id || '').startsWith('impossible_'),
+        );
+        const impossibleRecords = allRecords.filter((r) =>
+          String(r.card_id || '').startsWith('impossible_'),
+        );
 
-      const merged = mergeConsensus(existing, result.consensus);
-      fs.writeFileSync(consensusPath, `${JSON.stringify(merged, null, 2)}\n`, 'utf8');
-      console.log(`[web-votes] wrote ${Object.keys(merged).length} entries.`);
+        const result = aggregateWebVotes(catalogRecords, knownCardIds);
+        console.log(formatReport(result));
+        csvConsensus = result.consensus;
 
-      // Also update 50/50 dilemma percentages in daily_impossible.json
-      const impossiblePath = path.join(root, 'daily_impossible.json');
-      if (fs.existsSync(impossiblePath) && impossibleRecords.length > 0) {
-        const impossibleList = JSON.parse(fs.readFileSync(impossiblePath, 'utf8'));
-        const tally5050 = new Map();
-        for (const rec of impossibleRecords) {
-          const cid = rec.card_id;
-          const ch = rec.choice;
-          if (ch !== 'accept' && ch !== 'reject') continue;
-          if (!tally5050.has(cid)) tally5050.set(cid, { a: 0, b: 0 });
-          if (ch === 'accept') tally5050.get(cid).a++;
-          else tally5050.get(cid).b++;
-        }
-        let updated5050 = 0;
-        for (const item of impossibleList) {
-          const counts = tally5050.get(item.id);
-          if (!counts || counts.a + counts.b < 5) continue;
-          const baseTotal = 20;
-          const baseA = Math.round(((item.initialRateA || 50) / 100) * baseTotal);
-          const baseB = baseTotal - baseA;
-          const total = baseTotal + counts.a + counts.b;
-          const newRateA = Math.max(1, Math.min(99, Math.round(((baseA + counts.a) / total) * 100)));
-          const newRateB = 100 - newRateA;
-          if (item.initialRateA !== newRateA || item.initialRateB !== newRateB) {
-            item.initialRateA = newRateA;
-            item.initialRateB = newRateB;
-            updated5050++;
+        // Also update 50/50 dilemma percentages in daily_impossible.json
+        const impossiblePath = path.join(root, 'daily_impossible.json');
+        if (fs.existsSync(impossiblePath) && impossibleRecords.length > 0) {
+          const impossibleList = JSON.parse(fs.readFileSync(impossiblePath, 'utf8'));
+          const tally5050 = new Map();
+          for (const rec of impossibleRecords) {
+            const cid = rec.card_id;
+            const ch = rec.choice;
+            if (ch !== 'accept' && ch !== 'reject') continue;
+            if (!tally5050.has(cid)) tally5050.set(cid, { a: 0, b: 0 });
+            if (ch === 'accept') tally5050.get(cid).a++;
+            else tally5050.get(cid).b++;
+          }
+          let updated5050 = 0;
+          for (const item of impossibleList) {
+            const counts = tally5050.get(item.id);
+            if (!counts || counts.a + counts.b < 5) continue;
+            const baseTotal = 20;
+            const baseA = Math.round(((item.initialRateA || 50) / 100) * baseTotal);
+            const baseB = baseTotal - baseA;
+            const total = baseTotal + counts.a + counts.b;
+            const newRateA = Math.max(1, Math.min(99, Math.round(((baseA + counts.a) / total) * 100)));
+            const newRateB = 100 - newRateA;
+            if (item.initialRateA !== newRateA || item.initialRateB !== newRateB) {
+              item.initialRateA = newRateA;
+              item.initialRateB = newRateB;
+              updated5050++;
+            }
+          }
+          if (updated5050 > 0) {
+            fs.writeFileSync(impossiblePath, `${JSON.stringify(impossibleList, null, 2)}\n`, 'utf8');
+            console.log(`[web-votes] updated ${updated5050} 50/50 dilemmas in daily_impossible.json.`);
           }
         }
-        if (updated5050 > 0) {
-          fs.writeFileSync(impossiblePath, `${JSON.stringify(impossibleList, null, 2)}\n`, 'utf8');
-          console.log(`[web-votes] updated ${updated5050} 50/50 dilemmas in daily_impossible.json.`);
-        }
+      } catch (error) {
+        // A collector outage must not fail the whole workflow: the previous
+        // consensus stays published, untouched.
+        console.error(`[web-votes] aggregation skipped: ${error.message}`);
       }
-    })
-    .catch((error) => {
-      // A collector outage must not fail the whole workflow: the previous
-      // consensus stays published, untouched.
-      console.error(`[web-votes] aggregation skipped: ${error.message}`);
-      process.exit(0);
-    });
-  }
+    }
+
+    const combinedIncoming = combineConsensusSources([apiFiltered, csvConsensus]);
+    if (Object.keys(combinedIncoming).length > 0) {
+      const merged = mergeConsensus(existing, combinedIncoming);
+      fs.writeFileSync(consensusPath, `${JSON.stringify(merged, null, 2)}\n`, 'utf8');
+      console.log(
+        `[web-votes] merged ${Object.keys(combinedIncoming).length} cards ` +
+        `(api: ${Object.keys(apiFiltered).length}, csv: ${Object.keys(csvConsensus).length}) -> ` +
+        `${Object.keys(merged).length} total.`,
+      );
+    } else {
+      console.log('[web-votes] no new consensus entries from any source.');
+    }
+  })();
 }

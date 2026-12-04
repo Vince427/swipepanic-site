@@ -10,7 +10,9 @@ const {
   toRecords,
   aggregateWebVotes,
   mergeConsensus,
+  combineConsensusSources,
 } = require('./aggregate_web_votes');
+const { validateLiveConsensus } = require('./remote_content_rules');
 
 const KNOWN = new Set(['card_a', 'card_b']);
 
@@ -181,4 +183,80 @@ test('a card that received no web vote is left untouched', () => {
 
   const merged = mergeConsensus(existing, {});
   assert.deepEqual(merged, existing);
+});
+
+test('combineConsensusSources merges D1 API and legacy CSV on overlapping cards cleanly', () => {
+  const apiMap = {
+    card_a: {
+      accept: 80,
+      reject: 20,
+      sample_size: 100,
+      measured_at: '2026-12-04T19:00:00Z',
+      source: 'web_votes',
+      countries: {
+        '\u{1F1EB}\u{1F1F7}': { accept: 90, reject: 10, sample_size: 60 },
+      },
+    },
+  };
+  const csvMap = {
+    card_a: {
+      accept: 40,
+      reject: 60,
+      sample_size: 100,
+      measured_at: '2026-12-04T18:00:00Z',
+      source: 'web_votes',
+      countries: {
+        '\u{1F1EB}\u{1F1F7}': { accept: 50, reject: 50, sample_size: 40 },
+        '\u{1F1FA}\u{1F1F8}': { accept: 20, reject: 80, sample_size: 20 },
+      },
+    },
+  };
+
+  const combined = combineConsensusSources([apiMap, csvMap]);
+  assert.equal(combined.card_a.sample_size, 200);
+  assert.equal(combined.card_a.accept, 60);
+  assert.equal(combined.card_a.reject, 40);
+  assert.equal(combined.card_a.measured_at, '2026-12-04T19:00:00Z');
+  assert.deepEqual(combined.card_a.sources, { web_votes: 200 });
+  assert.deepEqual(combined.card_a.countries['\u{1F1EB}\u{1F1F7}'], {
+    accept: 74,
+    reject: 26,
+    sample_size: 100,
+  });
+  assert.deepEqual(combined.card_a.countries['\u{1F1FA}\u{1F1F8}'], {
+    accept: 20,
+    reject: 80,
+    sample_size: 20,
+  });
+
+  const errors = [];
+  validateLiveConsensus(combined, { cards_by_id: { card_a: {}, card_b: {} } }, errors);
+  assert.deepEqual(errors, []);
+});
+
+test('combineConsensusSources preserves disjoint cards across multiple sources', () => {
+  const apiMap = {
+    card_a: {
+      accept: 70,
+      reject: 30,
+      sample_size: 40,
+      measured_at: '2026-12-04T19:00:00Z',
+      source: 'web_votes',
+    },
+  };
+  const csvMap = {
+    card_b: {
+      accept: 30,
+      reject: 70,
+      sample_size: 50,
+      measured_at: '2026-12-04T18:00:00Z',
+      source: 'web_votes',
+    },
+  };
+
+  const combined = combineConsensusSources([apiMap, csvMap]);
+  assert.equal(combined.card_a.sample_size, 40);
+  assert.equal(combined.card_b.sample_size, 50);
+  assert.equal(combined.card_a.accept, 70);
+  assert.equal(combined.card_b.accept, 30);
 });

@@ -2259,6 +2259,7 @@
 
     if (config.apiEndpoint && !String(config.apiEndpoint).includes('REPLACE')) {
       try {
+        const endpoint = String(config.apiEndpoint);
         const payload = {
           card_id: cardId,
           choice,
@@ -2266,13 +2267,13 @@
           ...(flag ? { country: flag } : {}),
         };
         const json = JSON.stringify(payload);
-        if (navigator.sendBeacon) {
+        if (endpoint.startsWith('/') && navigator.sendBeacon) {
           navigator.sendBeacon(
-            config.apiEndpoint,
+            endpoint,
             new Blob([json], { type: 'application/json' }),
           );
         } else {
-          fetch(config.apiEndpoint, {
+          fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: json,

@@ -1250,14 +1250,15 @@
 
       if (voteConfig.apiEndpoint && !String(voteConfig.apiEndpoint).includes('REPLACE')) {
         try {
+          const endpoint = String(voteConfig.apiEndpoint);
           const payload = JSON.stringify({ votes: pending });
-          if (navigator.sendBeacon) {
+          if (endpoint.startsWith('/') && navigator.sendBeacon) {
             navigator.sendBeacon(
-              voteConfig.apiEndpoint,
+              endpoint,
               new Blob([payload], { type: 'application/json' }),
             );
           } else {
-            fetch(voteConfig.apiEndpoint, {
+            fetch(endpoint, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: payload,
