@@ -22,6 +22,8 @@ on:
       - 'blacklist.txt'
       - 'blacklist.json'
       - 'data/live_consensus.json'
+      - 'functions/**'
+      - 'migrations/**'
       - 'scripts/**'
       - '.github/workflows/remote-content.yml'
   pull_request:
@@ -33,6 +35,8 @@ on:
       - 'blacklist.txt'
       - 'blacklist.json'
       - 'data/live_consensus.json'
+      - 'functions/**'
+      - 'migrations/**'
       - 'scripts/**'
       - '.github/workflows/remote-content.yml'
 
@@ -54,6 +58,14 @@ jobs:
       - run: node --check scripts/generate_daily.js
       - run: node --check scripts/play_contract.test.js
       - run: node --check scripts/aggregate_web_votes.js
+      - run: node --check functions/api/_lib/social_core.js
+      - run: node --check functions/api/_lib/votes_core.js
+      - run: node --check functions/api/votes.js
+      - run: node --check functions/api/consensus.js
+      - run: node --check "functions/api/friends/[[path]].js"
+      - run: node --check "functions/api/duels/[[path]].js"
+      - run: node --test scripts/social_core.test.js
+      - run: node --test scripts/votes_core.test.js
       - run: node --test scripts/play_contract.test.js
       - run: node --test scripts/aggregate_web_votes.test.js
       - run: node --test scripts/live_consensus_validation.test.js
