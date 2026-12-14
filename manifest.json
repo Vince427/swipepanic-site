@@ -7,6 +7,6 @@
   "blacklist_json_url": "blacklist.json",
   "live_consensus_url": "data/live_consensus.json",
   "dilemma_epoch_date": "2026-10-21",
-  "album_season_end_utc": null,
+  "album_season_end_utc": "2027-02-28T23:59:59Z",
   "album_new_card_boost": false
 }
