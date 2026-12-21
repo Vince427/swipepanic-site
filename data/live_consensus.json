@@ -142,11 +142,11 @@
   "dating_red_39": {
     "accept": 70,
     "reject": 30,
-    "sample_size": 885226,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 918014,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 885226
+      "web_votes": 918014
     },
     "countries": {
       "🇧🇷": {
@@ -159,11 +159,11 @@
   "dating_red_45": {
     "accept": 63,
     "reject": 37,
-    "sample_size": 871129,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 903395,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 871129
+      "web_votes": 903395
     },
     "countries": {
       "🇺🇸": {
@@ -181,11 +181,11 @@
   "dating_red_4": {
     "accept": 59,
     "reject": 41,
-    "sample_size": 915621,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 949535,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 915621
+      "web_votes": 949535
     },
     "countries": {
       "🇧🇷": {
@@ -203,11 +203,11 @@
   "dating_red_23": {
     "accept": 67,
     "reject": 33,
-    "sample_size": 955628,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 991024,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 955628
+      "web_votes": 991024
     },
     "countries": {
       "🇧🇷": {
@@ -225,11 +225,11 @@
   "dating_green_19": {
     "accept": 71,
     "reject": 29,
-    "sample_size": 931222,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 965714,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 931222
+      "web_votes": 965714
     },
     "countries": {
       "🇺🇸": {
@@ -247,11 +247,11 @@
   "dating_green_25": {
     "accept": 65,
     "reject": 35,
-    "sample_size": 870534,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 902778,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 870534
+      "web_votes": 902778
     },
     "countries": {
       "🇺🇸": {
@@ -264,8 +264,8 @@
   "dating_red_6": {
     "accept": 48,
     "reject": 52,
-    "sample_size": 914702,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 948582,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "countries": {
       "🇺🇸": {
@@ -275,17 +275,17 @@
       }
     },
     "sources": {
-      "web_votes": 914702
+      "web_votes": 948582
     }
   },
   "dating_red_34": {
     "accept": 73,
     "reject": 27,
-    "sample_size": 870693,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 902943,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 870693
+      "web_votes": 902943
     },
     "countries": {
       "🇺🇸": {
@@ -298,11 +298,11 @@
   "dating_red_20": {
     "accept": 74,
     "reject": 26,
-    "sample_size": 810596,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 840620,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 810596
+      "web_votes": 840620
     },
     "countries": {
       "🇧🇷": {
@@ -320,8 +320,8 @@
   "dating_green_28": {
     "accept": 67,
     "reject": 33,
-    "sample_size": 847096,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 878472,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "countries": {
       "🇺🇸": {
@@ -336,17 +336,17 @@
       }
     },
     "sources": {
-      "web_votes": 847096
+      "web_votes": 878472
     }
   },
   "dating_red_41": {
     "accept": 55,
     "reject": 45,
-    "sample_size": 927335,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 961683,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 927335
+      "web_votes": 961683
     },
     "countries": {
       "🇺🇸": {
@@ -364,11 +364,11 @@
   "dating_green_2": {
     "accept": 59,
     "reject": 41,
-    "sample_size": 822152,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 852604,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 822152
+      "web_votes": 852604
     },
     "countries": {
       "🇧🇷": {
@@ -386,11 +386,11 @@
   "dating_green_43": {
     "accept": 73,
     "reject": 27,
-    "sample_size": 844883,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 876177,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 844883
+      "web_votes": 876177
     },
     "countries": {
       "🇧🇷": {
@@ -408,11 +408,11 @@
   "dating_green_8": {
     "accept": 71,
     "reject": 29,
-    "sample_size": 819725,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 850087,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 819725
+      "web_votes": 850087
     },
     "countries": {
       "🇺🇸": {
@@ -425,11 +425,11 @@
   "dating_red_21": {
     "accept": 55,
     "reject": 45,
-    "sample_size": 868180,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 900337,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 868180
+      "web_votes": 900337
     },
     "countries": {
       "🇺🇸": {
@@ -442,11 +442,11 @@
   "dating_green_36": {
     "accept": 73,
     "reject": 27,
-    "sample_size": 817942,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 848238,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 817942
+      "web_votes": 848238
     },
     "countries": {
       "🇺🇸": {
@@ -459,11 +459,11 @@
   "dating_green_4": {
     "accept": 81,
     "reject": 19,
-    "sample_size": 793805,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 823207,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 793805
+      "web_votes": 823207
     },
     "countries": {
       "🇺🇸": {
@@ -476,11 +476,11 @@
   "dating_green_47": {
     "accept": 74,
     "reject": 26,
-    "sample_size": 827660,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 858316,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 827660
+      "web_votes": 858316
     },
     "countries": {
       "🇧🇷": {
@@ -493,11 +493,11 @@
   "dating_green_14": {
     "accept": 54,
     "reject": 46,
-    "sample_size": 768070,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 796519,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 768070
+      "web_votes": 796519
     },
     "countries": {
       "🇧🇷": {
@@ -510,11 +510,11 @@
   "dating_green_12": {
     "accept": 71,
     "reject": 29,
-    "sample_size": 812161,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 842243,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 812161
+      "web_votes": 842243
     },
     "countries": {
       "🇺🇸": {
@@ -532,11 +532,11 @@
   "dating_green_32": {
     "accept": 61,
     "reject": 39,
-    "sample_size": 778414,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 807246,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 778414
+      "web_votes": 807246
     },
     "countries": {
       "🇺🇸": {
@@ -549,11 +549,11 @@
   "dating_red_18": {
     "accept": 61,
     "reject": 39,
-    "sample_size": 933249,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 967816,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 933249
+      "web_votes": 967816
     },
     "countries": {
       "🇺🇸": {
@@ -571,11 +571,11 @@
   "dating_red_1": {
     "accept": 61,
     "reject": 39,
-    "sample_size": 897746,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 930998,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 897746
+      "web_votes": 930998
     },
     "countries": {
       "🇺🇸": {
@@ -593,8 +593,8 @@
   "dating_red_49": {
     "accept": 66,
     "reject": 34,
-    "sample_size": 781707,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 810661,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "countries": {
       "🇺🇸": {
@@ -604,14 +604,14 @@
       }
     },
     "sources": {
-      "web_votes": 781707
+      "web_votes": 810661
     }
   },
   "dating_red_26": {
     "accept": 56,
     "reject": 44,
-    "sample_size": 826926,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 857555,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "countries": {
       "🇺🇸": {
@@ -626,14 +626,14 @@
       }
     },
     "sources": {
-      "web_votes": 826926
+      "web_votes": 857555
     }
   },
   "dating_green_29": {
     "accept": 64,
     "reject": 36,
-    "sample_size": 808489,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 838435,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "countries": {
       "🇺🇸": {
@@ -643,14 +643,14 @@
       }
     },
     "sources": {
-      "web_votes": 808489
+      "web_votes": 838435
     }
   },
   "dating_red_43": {
     "accept": 64,
     "reject": 36,
-    "sample_size": 706437,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 732603,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "countries": {
       "🇺🇸": {
@@ -660,17 +660,17 @@
       }
     },
     "sources": {
-      "web_votes": 706437
+      "web_votes": 732603
     }
   },
   "dating_red_37": {
     "accept": 47,
     "reject": 53,
-    "sample_size": 819287,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 849633,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 819287
+      "web_votes": 849633
     },
     "countries": {
       "🇺🇸": {
@@ -688,8 +688,8 @@
   "dating_red_28": {
     "accept": 61,
     "reject": 39,
-    "sample_size": 886406,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 919238,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "countries": {
       "🇺🇸": {
@@ -704,17 +704,17 @@
       }
     },
     "sources": {
-      "web_votes": 886406
+      "web_votes": 919238
     }
   },
   "dating_red_42": {
     "accept": 58,
     "reject": 42,
-    "sample_size": 779276,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 808140,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 779276
+      "web_votes": 808140
     },
     "countries": {
       "🇺🇸": {
@@ -732,11 +732,11 @@
   "dating_green_6": {
     "accept": 71,
     "reject": 29,
-    "sample_size": 766532,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 794924,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 766532
+      "web_votes": 794924
     },
     "countries": {
       "🇺🇸": {
@@ -749,11 +749,11 @@
   "dating_red_14": {
     "accept": 67,
     "reject": 33,
-    "sample_size": 851579,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 883121,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 851579
+      "web_votes": 883121
     },
     "countries": {
       "🇺🇸": {
@@ -766,11 +766,11 @@
   "dating_green_21": {
     "accept": 63,
     "reject": 37,
-    "sample_size": 819069,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 849407,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 819069
+      "web_votes": 849407
     },
     "countries": {
       "🇺🇸": {
@@ -783,11 +783,11 @@
   "dating_green_15": {
     "accept": 50,
     "reject": 50,
-    "sample_size": 802710,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 832442,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 802710
+      "web_votes": 832442
     },
     "countries": {
       "🇺🇸": {
@@ -800,11 +800,11 @@
   "dating_green_40": {
     "accept": 58,
     "reject": 42,
-    "sample_size": 782518,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 811502,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 782518
+      "web_votes": 811502
     },
     "countries": {
       "🇧🇷": {
@@ -817,11 +817,11 @@
   "dating_red_52": {
     "accept": 64,
     "reject": 36,
-    "sample_size": 804623,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 834426,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 804623
+      "web_votes": 834426
     },
     "countries": {
       "🇺🇸": {
@@ -839,11 +839,11 @@
   "dating_red_17": {
     "accept": 70,
     "reject": 30,
-    "sample_size": 825549,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 856127,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 825549
+      "web_votes": 856127
     },
     "countries": {
       "🇺🇸": {
@@ -856,11 +856,11 @@
   "dating_green_45": {
     "accept": 80,
     "reject": 20,
-    "sample_size": 686456,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 711882,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 686456
+      "web_votes": 711882
     },
     "countries": {
       "🇺🇸": {
@@ -873,8 +873,8 @@
   "dating_red_35": {
     "accept": 62,
     "reject": 38,
-    "sample_size": 689479,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 715017,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "countries": {
       "🇺🇸": {
@@ -884,17 +884,17 @@
       }
     },
     "sources": {
-      "web_votes": 689479
+      "web_votes": 715017
     }
   },
   "dating_red_11": {
     "accept": 65,
     "reject": 35,
-    "sample_size": 665560,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 690212,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 665560
+      "web_votes": 690212
     },
     "countries": {
       "🇺🇸": {
@@ -907,11 +907,11 @@
   "dating_red_24": {
     "accept": 71,
     "reject": 29,
-    "sample_size": 777276,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 806066,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 777276
+      "web_votes": 806066
     },
     "countries": {
       "🇺🇸": {
@@ -929,11 +929,11 @@
   "dating_green_24": {
     "accept": 71,
     "reject": 29,
-    "sample_size": 787158,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 816314,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 787158
+      "web_votes": 816314
     },
     "countries": {
       "🇺🇸": {
@@ -946,8 +946,8 @@
   "dating_red_10": {
     "accept": 55,
     "reject": 45,
-    "sample_size": 692689,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 718346,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "countries": {
       "🇺🇸": {
@@ -962,17 +962,17 @@
       }
     },
     "sources": {
-      "web_votes": 692689
+      "web_votes": 718346
     }
   },
   "dating_red_51": {
     "accept": 73,
     "reject": 27,
-    "sample_size": 701793,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 727787,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 701793
+      "web_votes": 727787
     },
     "countries": {
       "🇺🇸": {
@@ -985,11 +985,11 @@
   "dating_red_31": {
     "accept": 73,
     "reject": 27,
-    "sample_size": 658155,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 682533,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 658155
+      "web_votes": 682533
     },
     "countries": {
       "🇺🇸": {
@@ -1007,11 +1007,11 @@
   "dating_red_30": {
     "accept": 52,
     "reject": 48,
-    "sample_size": 754545,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 782493,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 754545
+      "web_votes": 782493
     },
     "countries": {
       "🇧🇷": {
@@ -1029,11 +1029,11 @@
   "dating_red_48": {
     "accept": 68,
     "reject": 32,
-    "sample_size": 714720,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 741193,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 714720
+      "web_votes": 741193
     },
     "countries": {
       "🇺🇸": {
@@ -1046,11 +1046,11 @@
   "dating_red_25": {
     "accept": 49,
     "reject": 51,
-    "sample_size": 764535,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 792853,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 764535
+      "web_votes": 792853
     },
     "countries": {
       "🇺🇸": {
@@ -1063,11 +1063,11 @@
   "dating_green_23": {
     "accept": 77,
     "reject": 23,
-    "sample_size": 690072,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 715632,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 690072
+      "web_votes": 715632
     },
     "countries": {
       "🇺🇸": {
@@ -1080,8 +1080,8 @@
   "dating_green_18": {
     "accept": 70,
     "reject": 30,
-    "sample_size": 694180,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 719892,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "countries": {
       "🇺🇸": {
@@ -1091,17 +1091,17 @@
       }
     },
     "sources": {
-      "web_votes": 694180
+      "web_votes": 719892
     }
   },
   "dating_green_50": {
     "accept": 72,
     "reject": 28,
-    "sample_size": 792505,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 821859,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 792505
+      "web_votes": 821859
     },
     "countries": {
       "🇺🇸": {
@@ -1114,8 +1114,8 @@
   "dating_green_7": {
     "accept": 58,
     "reject": 42,
-    "sample_size": 742882,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 770398,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "countries": {
       "🇧🇷": {
@@ -1125,17 +1125,17 @@
       }
     },
     "sources": {
-      "web_votes": 742882
+      "web_votes": 770398
     }
   },
   "dating_red_46": {
     "accept": 71,
     "reject": 29,
-    "sample_size": 761021,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 789209,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 761021
+      "web_votes": 789209
     },
     "countries": {
       "🇺🇸": {
@@ -1153,8 +1153,8 @@
   "dating_green_42": {
     "accept": 52,
     "reject": 48,
-    "sample_size": 669256,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 694045,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "countries": {
       "🇧🇷": {
@@ -1164,17 +1164,17 @@
       }
     },
     "sources": {
-      "web_votes": 669256
+      "web_votes": 694045
     }
   },
   "dating_green_44": {
     "accept": 77,
     "reject": 23,
-    "sample_size": 698088,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 723945,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 698088
+      "web_votes": 723945
     },
     "countries": {
       "🇧🇷": {
@@ -1187,8 +1187,8 @@
   "dating_green_30": {
     "accept": 66,
     "reject": 34,
-    "sample_size": 740343,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 767765,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "countries": {
       "🇧🇷": {
@@ -1198,17 +1198,17 @@
       }
     },
     "sources": {
-      "web_votes": 740343
+      "web_votes": 767765
     }
   },
   "dating_red_3": {
     "accept": 70,
     "reject": 30,
-    "sample_size": 719014,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 745646,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 719014
+      "web_votes": 745646
     },
     "countries": {
       "🇺🇸": {
@@ -1221,8 +1221,8 @@
   "dating_green_22": {
     "accept": 64,
     "reject": 36,
-    "sample_size": 756653,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 784679,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "countries": {
       "🇧🇷": {
@@ -1232,17 +1232,17 @@
       }
     },
     "sources": {
-      "web_votes": 756653
+      "web_votes": 784679
     }
   },
   "dating_red_15": {
     "accept": 49,
     "reject": 51,
-    "sample_size": 740695,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 768130,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 740695
+      "web_votes": 768130
     },
     "countries": {
       "🇺🇸": {
@@ -1255,8 +1255,8 @@
   "dating_green_34": {
     "accept": 69,
     "reject": 31,
-    "sample_size": 718040,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 744636,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "countries": {
       "🇺🇸": {
@@ -1266,17 +1266,17 @@
       }
     },
     "sources": {
-      "web_votes": 718040
+      "web_votes": 744636
     }
   },
   "dating_green_27": {
     "accept": 66,
     "reject": 34,
-    "sample_size": 755086,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 783054,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 755086
+      "web_votes": 783054
     },
     "countries": {
       "🇺🇸": {
@@ -1289,11 +1289,11 @@
   "dating_red_50": {
     "accept": 64,
     "reject": 36,
-    "sample_size": 788077,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 817267,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 788077
+      "web_votes": 817267
     },
     "countries": {
       "🇺🇸": {
@@ -1306,11 +1306,11 @@
   "dating_green_11": {
     "accept": 64,
     "reject": 36,
-    "sample_size": 764804,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 793132,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 764804
+      "web_votes": 793132
     },
     "countries": {
       "🇺🇸": {
@@ -1323,11 +1323,11 @@
   "dating_red_38": {
     "accept": 69,
     "reject": 31,
-    "sample_size": 666856,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 691556,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 666856
+      "web_votes": 691556
     },
     "countries": {
       "🇧🇷": {
@@ -1345,11 +1345,11 @@
   "dating_green_1": {
     "accept": 69,
     "reject": 31,
-    "sample_size": 673118,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 698050,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 673118
+      "web_votes": 698050
     },
     "countries": {
       "🇺🇸": {
@@ -1362,8 +1362,8 @@
   "dating_red_27": {
     "accept": 75,
     "reject": 25,
-    "sample_size": 738240,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 765584,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "countries": {
       "🇺🇸": {
@@ -1373,17 +1373,17 @@
       }
     },
     "sources": {
-      "web_votes": 738240
+      "web_votes": 765584
     }
   },
   "dating_red_22": {
     "accept": 60,
     "reject": 40,
-    "sample_size": 710400,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 736713,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 710400
+      "web_votes": 736713
     },
     "countries": {
       "🇺🇸": {
@@ -1396,11 +1396,11 @@
   "dating_red_7": {
     "accept": 52,
     "reject": 48,
-    "sample_size": 567396,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 588412,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 567396
+      "web_votes": 588412
     },
     "countries": {
       "🇺🇸": {
@@ -1413,21 +1413,21 @@
   "dating_red_5": {
     "accept": 57,
     "reject": 43,
-    "sample_size": 677008,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 702084,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 677008
+      "web_votes": 702084
     }
   },
   "dating_green_3": {
     "accept": 55,
     "reject": 45,
-    "sample_size": 631271,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 654653,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 631271
+      "web_votes": 654653
     },
     "countries": {
       "🇧🇷": {
@@ -1440,11 +1440,11 @@
   "dating_green_35": {
     "accept": 53,
     "reject": 47,
-    "sample_size": 754277,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 782215,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 754277
+      "web_votes": 782215
     },
     "countries": {
       "🇺🇸": {
@@ -1457,11 +1457,11 @@
   "dating_green_17": {
     "accept": 74,
     "reject": 26,
-    "sample_size": 681167,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 706397,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 681167
+      "web_votes": 706397
     },
     "countries": {
       "🇺🇸": {
@@ -1474,11 +1474,11 @@
   "dating_green_5": {
     "accept": 73,
     "reject": 27,
-    "sample_size": 738022,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 765358,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 738022
+      "web_votes": 765358
     },
     "countries": {
       "🇧🇷": {
@@ -1491,11 +1491,11 @@
   "dating_red_19": {
     "accept": 56,
     "reject": 44,
-    "sample_size": 649572,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 673632,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 649572
+      "web_votes": 673632
     },
     "countries": {
       "🇺🇸": {
@@ -1513,31 +1513,31 @@
   "dating_red_53": {
     "accept": 66,
     "reject": 34,
-    "sample_size": 703566,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 729626,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 703566
+      "web_votes": 729626
     }
   },
   "dating_green_37": {
     "accept": 71,
     "reject": 29,
-    "sample_size": 672849,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 697771,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 672849
+      "web_votes": 697771
     }
   },
   "dating_green_26": {
     "accept": 81,
     "reject": 19,
-    "sample_size": 619173,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 642107,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 619173
+      "web_votes": 642107
     },
     "countries": {
       "🇺🇸": {
@@ -1550,11 +1550,11 @@
   "dating_red_40": {
     "accept": 43,
     "reject": 57,
-    "sample_size": 742662,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 770170,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 742662
+      "web_votes": 770170
     },
     "countries": {
       "🇺🇸": {
@@ -1567,21 +1567,21 @@
   "dating_red_2": {
     "accept": 55,
     "reject": 45,
-    "sample_size": 639208,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 662884,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 639208
+      "web_votes": 662884
     }
   },
   "dating_green_10": {
     "accept": 65,
     "reject": 35,
-    "sample_size": 635968,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 659524,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 635968
+      "web_votes": 659524
     },
     "countries": {
       "🇺🇸": {
@@ -1594,11 +1594,11 @@
   "dating_green_38": {
     "accept": 58,
     "reject": 42,
-    "sample_size": 645794,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 669714,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 645794
+      "web_votes": 669714
     },
     "countries": {
       "🇺🇸": {
@@ -1611,21 +1611,21 @@
   "dating_red_47": {
     "accept": 67,
     "reject": 33,
-    "sample_size": 655785,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 680075,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 655785
+      "web_votes": 680075
     }
   },
   "dating_red_13": {
     "accept": 58,
     "reject": 42,
-    "sample_size": 708079,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 734306,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 708079
+      "web_votes": 734306
     },
     "countries": {
       "🇺🇸": {
@@ -1643,11 +1643,11 @@
   "dating_green_20": {
     "accept": 68,
     "reject": 32,
-    "sample_size": 725330,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 752196,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 725330
+      "web_votes": 752196
     },
     "countries": {
       "🇺🇸": {
@@ -1665,11 +1665,11 @@
   "dating_red_29": {
     "accept": 55,
     "reject": 45,
-    "sample_size": 621712,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 644740,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 621712
+      "web_votes": 644740
     },
     "countries": {
       "🇺🇸": {
@@ -1682,11 +1682,11 @@
   "dating_red_32": {
     "accept": 50,
     "reject": 50,
-    "sample_size": 628084,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 651348,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 628084
+      "web_votes": 651348
     },
     "countries": {
       "🇧🇷": {
@@ -1699,8 +1699,8 @@
   "dating_green_9": {
     "accept": 76,
     "reject": 24,
-    "sample_size": 658295,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 682678,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "countries": {
       "🇺🇸": {
@@ -1710,17 +1710,17 @@
       }
     },
     "sources": {
-      "web_votes": 658295
+      "web_votes": 682678
     }
   },
   "dating_red_44": {
     "accept": 54,
     "reject": 46,
-    "sample_size": 585263,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 606941,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 585263
+      "web_votes": 606941
     },
     "countries": {
       "🇧🇷": {
@@ -1733,8 +1733,8 @@
   "dating_green_13": {
     "accept": 66,
     "reject": 34,
-    "sample_size": 641798,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 665570,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "countries": {
       "🇺🇸": {
@@ -1744,17 +1744,17 @@
       }
     },
     "sources": {
-      "web_votes": 641798
+      "web_votes": 665570
     }
   },
   "dating_red_33": {
     "accept": 58,
     "reject": 42,
-    "sample_size": 669013,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 693793,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 669013
+      "web_votes": 693793
     },
     "countries": {
       "🇺🇸": {
@@ -1767,11 +1767,11 @@
   "dating_red_54": {
     "accept": 61,
     "reject": 39,
-    "sample_size": 657295,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 681641,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 657295
+      "web_votes": 681641
     },
     "countries": {
       "🇺🇸": {
@@ -1784,11 +1784,11 @@
   "dating_red_36": {
     "accept": 49,
     "reject": 51,
-    "sample_size": 637908,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 661536,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 637908
+      "web_votes": 661536
     },
     "countries": {
       "🇺🇸": {
@@ -1801,11 +1801,11 @@
   "dating_green_16": {
     "accept": 64,
     "reject": 36,
-    "sample_size": 626842,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 650060,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 626842
+      "web_votes": 650060
     },
     "countries": {
       "🇧🇷": {
@@ -1823,21 +1823,21 @@
   "dating_red_12": {
     "accept": 50,
     "reject": 50,
-    "sample_size": 654837,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 679092,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 654837
+      "web_votes": 679092
     }
   },
   "dating_red_9": {
     "accept": 54,
     "reject": 46,
-    "sample_size": 583829,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 605454,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 583829
+      "web_votes": 605454
     },
     "countries": {
       "🇺🇸": {
@@ -1850,21 +1850,21 @@
   "dating_red_8": {
     "accept": 61,
     "reject": 39,
-    "sample_size": 575058,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 596358,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 575058
+      "web_votes": 596358
     }
   },
   "dating_green_41": {
     "accept": 75,
     "reject": 25,
-    "sample_size": 632025,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 655435,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 632025
+      "web_votes": 655435
     },
     "countries": {
       "🇧🇷": {
@@ -1877,11 +1877,11 @@
   "dating_green_31": {
     "accept": 61,
     "reject": 39,
-    "sample_size": 614121,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 636868,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 614121
+      "web_votes": 636868
     },
     "countries": {
       "🇺🇸": {
@@ -1899,31 +1899,31 @@
   "dating_green_49": {
     "accept": 59,
     "reject": 41,
-    "sample_size": 677328,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 702416,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 677328
+      "web_votes": 702416
     }
   },
   "dating_green_46": {
     "accept": 73,
     "reject": 27,
-    "sample_size": 580026,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 601510,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 580026
+      "web_votes": 601510
     }
   },
   "dating_green_48": {
     "accept": 55,
     "reject": 45,
-    "sample_size": 641044,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 664788,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "sources": {
-      "web_votes": 641044
+      "web_votes": 664788
     },
     "countries": {
       "🇧🇷": {
@@ -1936,8 +1936,8 @@
   "dating_red_16": {
     "accept": 67,
     "reject": 33,
-    "sample_size": 539446,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 559427,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "countries": {
       "🇺🇸": {
@@ -1947,14 +1947,14 @@
       }
     },
     "sources": {
-      "web_votes": 539446
+      "web_votes": 559427
     }
   },
   "dating_green_39": {
     "accept": 81,
     "reject": 19,
-    "sample_size": 145389,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 150775,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "countries": {
       "🇧🇷": {
@@ -1964,14 +1964,14 @@
       }
     },
     "sources": {
-      "web_votes": 145389
+      "web_votes": 150775
     }
   },
   "dating_green_33": {
     "accept": 69,
     "reject": 31,
-    "sample_size": 148923,
-    "measured_at": "2026-12-20T23:59:21.458Z",
+    "sample_size": 154440,
+    "measured_at": "2026-12-21T03:53:53.492Z",
     "source": "web_votes",
     "countries": {
       "🇺🇸": {
@@ -1981,7 +1981,7 @@
       }
     },
     "sources": {
-      "web_votes": 148923
+      "web_votes": 154440
     }
   }
 }
